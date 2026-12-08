@@ -1,6 +1,7 @@
 import {arrange} from './itinerary.js';
 import {day,findStage} from './program.js';
 import {ScheduleError} from './board.js';
+import {normalizeParty} from './group-party.js';
 
 function escapeText(value) {
   return String(value).replaceAll('\\','\\\\').replace(/\r?\n/g,'\\n')
@@ -35,8 +36,22 @@ export function calendar(snapshot,selection) {
   if (!Array.isArray(selection.ids) || !selection.ids.length ||
       selection.ids.length > 24 || selection.ids.some(id => typeof id !== 'string') ||
       typeof selection.stepFree !== 'boolean') throw new ScheduleError(400,'需要可导出的场次');
+  // party 缺省表示个人计划（沿用旧入口）；团体计划必须通过人数上限核对。
+  let party = null;
+  if (selection.party !== undefined && selection.party !== null) {
+    try { party = normalizeParty(selection.party); }
+    catch { throw new ScheduleError(400,'团体人数需为 1–160 的整数'); }
+  }
   const current = arrange(snapshot.rows,selection.ids,selection.stepFree);
   if (!current.possible) throw new ScheduleError(422,'有场次无法赶到，调整后再导出');
+  if (party) {
+    for (const row of current.ordered) {
+      if (party > row.size) {
+        throw new ScheduleError(422,'团体 ' + party + ' 人超过「' + row.title +
+          '」接待上限 ' + row.size + ' 人；该上限不预留席位，请调整人数或场次后再导出');
+      }
+    }
+  }
   const head = [
     'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Festival Schedule//Local Edition//ZH',
     'CALSCALE:GREGORIAN','METHOD:PUBLISH',

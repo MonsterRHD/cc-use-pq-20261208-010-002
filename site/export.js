@@ -17,7 +17,9 @@ export function attachExport(parent,state) {
   let disposed = false;
   function render() {
     const view = state.itinerary();
-    control.disabled = pending || !view.selected.length || !view.possible;
+    const group = state.groupCheck();
+    control.disabled = pending || !view.selected.length || !group.groupPossible;
+    control.title = group.groupPossible ? '' : '请先解决时间、步行、无台阶或团体人数冲突';
   }
   control.addEventListener('click',async () => {
     const selection = state.get();
@@ -27,12 +29,15 @@ export function attachExport(parent,state) {
     try {
       const response = await fetch('/api/calendar',{method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({version:selection.version,ids:selection.ids,stepFree:selection.stepFree})});
+        body:JSON.stringify({version:selection.version,ids:selection.ids,
+          stepFree:selection.stepFree,party:selection.party})});
       if (!response.ok) throw new Error((await response.json()).error);
       const evidence = await response.blob();
       const latest = state.get();
       if (latest.version !== selection.version || latest.stepFree !== selection.stepFree ||
-          latest.ids.join(',') !== selection.ids.join(',')) throw new Error('计划已变化，请重新导出。');
+          latest.party !== selection.party || latest.ids.join(',') !== selection.ids.join(',')) {
+        throw new Error('计划已变化，请重新导出。');
+      }
       if (disposed) return;
       downloadFile(evidence,'festival-' + selection.day + '.ics');
       status.textContent = '已导出当前赛程计划。';

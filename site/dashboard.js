@@ -24,9 +24,19 @@ function localPreference() {
   try { return sessionStorage.getItem('festival-plan'); } catch { return null; }
 }
 
+function localGroupPreference() {
+  try { return sessionStorage.getItem('festival-group'); } catch { return null; }
+}
+
 function storePreference() {
   try { sessionStorage.setItem('festival-plan',state.save()); } catch {
     // Browsing and publishing are still available when session storage is restricted.
+  }
+}
+
+function storeGroupPreference() {
+  try { sessionStorage.setItem('festival-group',state.saveGroup()); } catch {
+    // 团体条件仅在当前标签页会话保留；存储受限时不影响赛程浏览。
   }
 }
 
@@ -44,11 +54,16 @@ function render() {
       node('h2',row.title),node('p',summary(row),{class:'slot-time'}));
     if (row.state === 'cancelled') entry.append(node('p','已取消 · ' + row.reason,{class:'cancelled'}));
     const selected = current.ids.includes(row.id);
+    const locked = current.locked.includes(row.id);
     const pick = button(selected ? '移出计划' : '加入计划');
     pick.dataset.pick = row.id;
     pick.setAttribute('aria-pressed',String(selected));
     pick.disabled = row.state === 'cancelled' && !selected;
-    entry.append(pick);
+    const lock = button(locked ? '已锁定必到' : '锁定必到');
+    lock.dataset.lock = row.id;
+    lock.setAttribute('aria-pressed',String(locked));
+    lock.classList.add('lock-button');
+    entry.append(pick,lock);
     list.append(entry);
   }
   if (!rows.length) list.append(node('p','没有符合条件的场次'));
@@ -127,7 +142,7 @@ function connect() {
 
 async function boot() {
   try {
-    state = createState(await json('/api/program'),localPreference());
+    state = createState(await json('/api/program'),localPreference(),localGroupPreference());
     const plan = button('我的计划','plan-open');
     plan.addEventListener('click',() => openTool('plan'));
     controls.append(plan);
@@ -142,11 +157,17 @@ async function boot() {
       render();
     });
     cards.addEventListener('click',event => {
+      const lockId = event.target.closest('[data-lock]')?.dataset.lock;
+      if (lockId) {
+        if (state.get().locked.includes(lockId)) state.unlock(lockId);
+        else state.lock(lockId);
+        return;
+      }
       const id = event.target.closest('[data-pick]')?.dataset.pick;
       if (id) state.choose(id);
     });
     state.subscribe(action => {
-      if (action === 'plan') storePreference();
+      if (action === 'plan') { storePreference(); storeGroupPreference(); }
       render();
     });
     render();

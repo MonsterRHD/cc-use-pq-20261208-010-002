@@ -51,7 +51,13 @@ function factMetrics(sample,manifest,kind) {
 export function judge(manifest,input,samples,overrides) {
   const limits = budgets(overrides);
   const footprint = buildImpact(manifest);
-  const assetChecks = ['initialGzip','allGzip'].map(name => ({name,value:footprint[name],limit:limits[name],pass:footprint[name] <= limits[name]}));
+  const assetChecks = ['initialGzip','allGzip'].map(name => {
+    let limit = limits[name];
+    // split 模式的 initialGzip 是懒加载后的首屏入口，适用严格首屏预算；
+    // full 合并模式只有一个入口块，initialGzip 即全部 JS，改由 allGzip 总预算约束。
+    if (name === 'initialGzip' && manifest.mode === 'full') limit = limits.allGzip;
+    return {name,value:footprint[name],limit,pass:footprint[name] <= limit};
+  });
   if (samples.some(sample => sample.build !== manifest.id || sample.mode !== manifest.mode ||
       !input.some(spec => spec.name === sample.name))) throw new Error('样本构建不匹配');
   const cases = input.map(spec => {

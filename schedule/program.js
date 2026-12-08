@@ -4,6 +4,14 @@ export const stages = Object.freeze([
   {id: 'gallery', name: '交流展厅', capacity: 80, stepFree: true},
   {id: 'loft', name: '二楼研习区', capacity: 44, stepFree: false},
 ]);
+// 大规模合成工况的并行演示位：只供合成赛程与采集使用，
+// 不进入场务常规场馆下拉，也不参与默认 makeProgram 的轮换。
+export const syntheticStages = Object.freeze(Array.from({length: 48}, (_,i) => ({
+  id: 'bench-' + String(i+1).padStart(2,'0'),
+  name: '合成演示位 ' + String(i+1).padStart(2,'0'),
+  capacity: 200, stepFree: true, synthetic: true,
+})));
+const knownStages = [...stages,...syntheticStages];
 export const kinds = Object.freeze({
   contest: '竞赛', exhibit: '交流展', talk: '复盘', demo: '技艺演示',
 });
@@ -24,7 +32,7 @@ const entries = [
 ];
 
 export function findStage(id) {
-  return stages.find(item => item.id === id);
+  return knownStages.find(item => item.id === id);
 }
 
 export function clock(minutes) {
@@ -47,7 +55,7 @@ export function verifyProgram(rows) {
     throw new Error('节目数量无效');
   }
   const seen = new Set();
-  const occupied = new Map(stages.map(stage => [stage.id,[]]));
+  const occupied = new Map(knownStages.map(stage => [stage.id,[]]));
   for (const row of rows) {
     const stage = findStage(row.stage);
     if (!stage || !row.id || !/^[a-z][a-z0-9-]{0,45}$/.test(row.id) || seen.has(row.id) ||

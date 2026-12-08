@@ -60,7 +60,8 @@ async function readObject(request) {
 
 export async function startVenue(directory,options={}) {
   const manifest = await readBuild(directory);
-  const board = await openBoard(makeProgram(options.extra),{historySize:options.historySize,filename:options.archive});
+  const initialRows = options.rows ?? makeProgram(options.extra);
+  const board = await openBoard(initialRows,{historySize:options.historySize,filename:options.archive});
   const dataDelay = options.dataDelay ?? 0;
   if (!Number.isInteger(dataDelay) || dataDelay < 0 || dataDelay > 2000) throw new Error('赛程延时无效');
   const routes = new Map();

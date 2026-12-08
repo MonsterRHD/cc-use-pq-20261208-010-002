@@ -1,0 +1,937 @@
+{
+  "schema": "group-check/1",
+  "at": "2026-12-08T21:31:56.763Z",
+  "build": {
+    "id": "754ec8f6bd13e68999ab5afef652d5ae7c8bb72d12dbebc85062716f7865923b",
+    "mode": "split"
+  },
+  "pass": true,
+  "cases": [
+    {
+      "name": "small",
+      "schedule": "baseline-9",
+      "rows": 9,
+      "candidates": 0,
+      "assertions": [
+        {
+          "name": "锁定项为 opening 与 hands",
+          "pass": true,
+          "detail": [
+            "opening",
+            "hands"
+          ]
+        },
+        {
+          "name": "上午间隙推荐 theory（人数/路线均可行）",
+          "pass": true,
+          "detail": [
+            "theory"
+          ]
+        },
+        {
+          "name": "cap 45 的 curator 不作为可接受组合",
+          "pass": true,
+          "detail": [
+            "theory"
+          ]
+        },
+        {
+          "name": "与 hands 时间冲突的 tools 不作为组合",
+          "pass": true,
+          "detail": [
+            "theory"
+          ]
+        },
+        {
+          "name": "curator 给出人数上限原因（48>45）",
+          "pass": true,
+          "detail": [
+            {
+              "code": "capacity",
+              "text": "团体 48 人超过接待上限 45 人"
+            }
+          ]
+        },
+        {
+          "name": "tools 给出重叠/步行冲突原因",
+          "pass": true,
+          "detail": [
+            {
+              "code": "overlap",
+              "text": "与锁定场次时间重叠（10:30–11:06 / 10:50–12:15）"
+            }
+          ]
+        },
+        {
+          "name": "workshop 给出台阶原因",
+          "pass": true,
+          "detail": [
+            {
+              "code": "stairs",
+              "text": "所在场馆有台阶，不满足仅走无台阶路线"
+            },
+            {
+              "code": "capacity",
+              "text": "团体 48 人超过接待上限 30 人"
+            }
+          ]
+        },
+        {
+          "name": "候选原因列表覆盖全部 7 个非锁定场次",
+          "pass": true,
+          "detail": 7
+        },
+        {
+          "name": "场务改期发布无页面错误",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "建议快照被标记为陈旧但未被移除",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "重新确认面板按最新版本核对且整趟可行",
+          "pass": true,
+          "detail": {
+            "ok": "true",
+            "stops": [
+              {
+                "id": "opening",
+                "locked": "true",
+                "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到48/130 人，上限内"
+              },
+              {
+                "id": "theory",
+                "locked": "false",
+                "text": "09:30–10:20 理论知识环节观察 · 竞赛大厅48/120 人，上限内"
+              },
+              {
+                "id": "hands",
+                "locked": "true",
+                "text": "11:40–13:05 抽纱刺绣现场实操 · 竞赛大厅必到48/130 人，上限内"
+              }
+            ],
+            "note": "建议生成于版本 1，赛程已更新到版本 2；以下按最新赛程、最新团体条件重新核对。"
+          }
+        },
+        {
+          "name": "确认面板保留两个锁定项",
+          "pass": true,
+          "detail": [
+            {
+              "id": "opening",
+              "locked": "true",
+              "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到48/130 人，上限内"
+            },
+            {
+              "id": "theory",
+              "locked": "false",
+              "text": "09:30–10:20 理论知识环节观察 · 竞赛大厅48/120 人，上限内"
+            },
+            {
+              "id": "hands",
+              "locked": "true",
+              "text": "11:40–13:05 抽纱刺绣现场实操 · 竞赛大厅必到48/130 人，上限内"
+            }
+          ]
+        },
+        {
+          "name": "确认面板显示 hands 新时间 11:40–13:05",
+          "pass": true,
+          "detail": [
+            {
+              "id": "opening",
+              "locked": "true",
+              "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到48/130 人，上限内"
+            },
+            {
+              "id": "theory",
+              "locked": "false",
+              "text": "09:30–10:20 理论知识环节观察 · 竞赛大厅48/120 人，上限内"
+            },
+            {
+              "id": "hands",
+              "locked": "true",
+              "text": "11:40–13:05 抽纱刺绣现场实操 · 竞赛大厅必到48/130 人，上限内"
+            }
+          ]
+        },
+        {
+          "name": "接受后实际顺序为 opening→theory→hands",
+          "pass": true,
+          "detail": [
+            {
+              "id": "opening",
+              "locked": "true",
+              "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到"
+            },
+            {
+              "id": "theory",
+              "locked": "false",
+              "text": "09:30–10:20 理论知识环节观察 · 竞赛大厅"
+            },
+            {
+              "id": "hands",
+              "locked": "true",
+              "text": "11:40–13:05 抽纱刺绣现场实操 · 竞赛大厅必到"
+            }
+          ]
+        },
+        {
+          "name": "接受后锁定标记仍在 opening/hands",
+          "pass": true,
+          "detail": [
+            {
+              "id": "opening",
+              "locked": "true",
+              "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到"
+            },
+            {
+              "id": "theory",
+              "locked": "false",
+              "text": "09:30–10:20 理论知识环节观察 · 竞赛大厅"
+            },
+            {
+              "id": "hands",
+              "locked": "true",
+              "text": "11:40–13:05 抽纱刺绣现场实操 · 竞赛大厅必到"
+            }
+          ]
+        },
+        {
+          "name": "hands 已显示改期后的时间",
+          "pass": true,
+          "detail": [
+            {
+              "id": "opening",
+              "locked": "true",
+              "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到"
+            },
+            {
+              "id": "theory",
+              "locked": "false",
+              "text": "09:30–10:20 理论知识环节观察 · 竞赛大厅"
+            },
+            {
+              "id": "hands",
+              "locked": "true",
+              "text": "11:40–13:05 抽纱刺绣现场实操 · 竞赛大厅必到"
+            }
+          ]
+        },
+        {
+          "name": "重新生成后 tools 进入上午可接受组合",
+          "pass": true,
+          "detail": [
+            "theory",
+            "tools"
+          ]
+        },
+        {
+          "name": "不会把 theory 与 tools 作为同一条组合（无台阶下衔接不足）",
+          "pass": true,
+          "detail": [
+            "theory",
+            "tools",
+            "closing+dialogue",
+            "closing",
+            "dialogue"
+          ]
+        },
+        {
+          "name": "重新生成后陈旧标记清除",
+          "pass": true,
+          "detail": "false"
+        },
+        {
+          "name": "导出文件名沿用原入口",
+          "pass": true,
+          "detail": "festival-2026-11-22.ics"
+        },
+        {
+          "name": "ICS 含 3 个已接受场次",
+          "pass": true,
+          "detail": 3
+        },
+        {
+          "name": "ICS 序列为最新版本 2",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "ICS 含改期后的 hands 时刻 03:40Z",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "超人数导出被服务端拒绝 422 并说明上限",
+          "pass": true,
+          "detail": {
+            "status": 422,
+            "body": {
+              "error": "团体 140 人超过「开场与规则介绍」接待上限 130 人；该上限不预留席位，请调整人数或场次后再导出"
+            }
+          }
+        },
+        {
+          "name": "观众页仅首屏请求一次完整赛程（重复试选不重下）",
+          "pass": true,
+          "detail": {
+            "total": 8,
+            "programGets": 1,
+            "byPath": {
+              "GET /": 1,
+              "GET /api/live": 1,
+              "GET /api/program": 1,
+              "GET /chunks/dashboard-ef86d951.js": 1,
+              "GET /chunks/planner-3eb93b30.js": 1,
+              "GET /festival.css": 1,
+              "POST /api/calendar": 2
+            }
+          }
+        },
+        {
+          "name": "刷新后锁定项与团体人数仍保留（承诺已固定）",
+          "pass": true,
+          "detail": {
+            "locks": [
+              "opening",
+              "hands"
+            ],
+            "party": "140",
+            "stops": [
+              "opening",
+              "theory",
+              "hands"
+            ],
+            "version": "2"
+          }
+        },
+        {
+          "name": "刷新后已接受组合仍在计划中且顺序正确",
+          "pass": true,
+          "detail": {
+            "locks": [
+              "opening",
+              "hands"
+            ],
+            "party": "140",
+            "stops": [
+              "opening",
+              "theory",
+              "hands"
+            ],
+            "version": "2"
+          }
+        },
+        {
+          "name": "观众页全程无页面/HTTP 错误",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "firstGenerateWaitMs": 48,
+      "advice": {
+        "ready": "true",
+        "stale": "false",
+        "version": "1",
+        "candidateCount": 7,
+        "proposalCount": 4,
+        "lockList": [
+          "opening",
+          "hands"
+        ],
+        "comboKeys": [
+          "theory",
+          "closing+dialogue",
+          "closing",
+          "dialogue"
+        ],
+        "morningKeys": [
+          "theory"
+        ],
+        "reasons": {
+          "curator": [
+            {
+              "code": "capacity",
+              "text": "团体 48 人超过接待上限 45 人"
+            }
+          ],
+          "theory": [],
+          "tools": [
+            {
+              "code": "overlap",
+              "text": "与锁定场次时间重叠（10:30–11:06 / 10:50–12:15）"
+            }
+          ],
+          "patterns": [
+            {
+              "code": "overlap",
+              "text": "与锁定场次时间重叠（10:50–12:15 / 11:25–12:10）"
+            }
+          ],
+          "workshop": [
+            {
+              "code": "stairs",
+              "text": "所在场馆有台阶，不满足仅走无台阶路线"
+            },
+            {
+              "code": "capacity",
+              "text": "团体 48 人超过接待上限 30 人"
+            }
+          ],
+          "closing": [],
+          "dialogue": []
+        },
+        "candidateCountDom": 7,
+        "comboCardCount": 4
+      },
+      "metricsV1": {
+        "longTaskCount": 0,
+        "blockingMs": 0,
+        "maxLongTaskMs": 0,
+        "engineMarkMs": 0.7,
+        "renderMarkMs": 1,
+        "longWork": []
+      },
+      "deskErrors": [],
+      "staleConfirm": {
+        "ok": "true",
+        "stops": [
+          {
+            "id": "opening",
+            "locked": "true",
+            "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到48/130 人，上限内"
+          },
+          {
+            "id": "theory",
+            "locked": "false",
+            "text": "09:30–10:20 理论知识环节观察 · 竞赛大厅48/120 人，上限内"
+          },
+          {
+            "id": "hands",
+            "locked": "true",
+            "text": "11:40–13:05 抽纱刺绣现场实操 · 竞赛大厅必到48/130 人，上限内"
+          }
+        ],
+        "note": "建议生成于版本 1，赛程已更新到版本 2；以下按最新赛程、最新团体条件重新核对。"
+      },
+      "regenWaitMs": 34,
+      "adviceV2": {
+        "ready": "true",
+        "stale": "false",
+        "version": "2",
+        "candidateCount": 7,
+        "proposalCount": 5,
+        "lockList": [
+          "opening",
+          "hands"
+        ],
+        "comboKeys": [
+          "theory",
+          "tools",
+          "closing+dialogue",
+          "closing",
+          "dialogue"
+        ],
+        "morningKeys": [
+          "theory",
+          "tools"
+        ],
+        "reasons": {
+          "curator": [
+            {
+              "code": "capacity",
+              "text": "团体 48 人超过接待上限 45 人"
+            }
+          ],
+          "theory": [],
+          "tools": [],
+          "patterns": [
+            {
+              "code": "overlap",
+              "text": "与锁定场次时间重叠（11:25–12:10 / 11:40–13:05）"
+            }
+          ],
+          "workshop": [
+            {
+              "code": "stairs",
+              "text": "所在场馆有台阶，不满足仅走无台阶路线"
+            },
+            {
+              "code": "capacity",
+              "text": "团体 48 人超过接待上限 30 人"
+            }
+          ],
+          "closing": [],
+          "dialogue": []
+        },
+        "candidateCountDom": 7,
+        "comboCardCount": 5
+      },
+      "icsEvents": 3,
+      "requests": {
+        "total": 8,
+        "programGets": 1,
+        "byPath": {
+          "GET /": 1,
+          "GET /api/live": 1,
+          "GET /api/program": 1,
+          "GET /chunks/dashboard-ef86d951.js": 1,
+          "GET /chunks/planner-3eb93b30.js": 1,
+          "GET /festival.css": 1,
+          "POST /api/calendar": 2
+        }
+      },
+      "reload": {
+        "locks": [
+          "opening",
+          "hands"
+        ],
+        "party": "140",
+        "stops": [
+          "opening",
+          "theory",
+          "hands"
+        ],
+        "version": "2"
+      },
+      "metrics": {
+        "longTaskCount": 0,
+        "blockingMs": 0,
+        "maxLongTaskMs": 0,
+        "engineMarkMs": null,
+        "renderMarkMs": null,
+        "longWork": []
+      },
+      "requestsAfterReload": {
+        "total": 14,
+        "programGets": 2,
+        "byPath": {
+          "GET /": 2,
+          "GET /api/live": 2,
+          "GET /api/program": 2,
+          "GET /chunks/dashboard-ef86d951.js": 2,
+          "GET /chunks/planner-3eb93b30.js": 2,
+          "GET /festival.css": 2,
+          "POST /api/calendar": 2
+        }
+      },
+      "guestErrors": []
+    },
+    {
+      "name": "same-window-load",
+      "schedule": "synthetic-window",
+      "rows": 49,
+      "candidates": 40,
+      "assertions": [
+        {
+          "name": "合成赛程行数 = 9 基线 + 40",
+          "pass": true,
+          "detail": 49
+        },
+        {
+          "name": "候选列表覆盖全部非锁定场次",
+          "pass": true,
+          "detail": 47
+        },
+        {
+          "name": "同一时间窗的每个候选都给出独立可接受组合",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "组合卡片数量与建议数一致且达到大规模工况",
+          "pass": true,
+          "detail": {
+            "cards": 44,
+            "proposals": 44
+          }
+        },
+        {
+          "name": "多轮重复试选后观众页仍只请求一次 /api/program",
+          "pass": true,
+          "detail": {
+            "total": 6,
+            "programGets": 1,
+            "byPath": {
+              "GET /": 1,
+              "GET /api/live": 1,
+              "GET /api/program": 1,
+              "GET /chunks/dashboard-ef86d951.js": 1,
+              "GET /chunks/planner-3eb93b30.js": 1,
+              "GET /festival.css": 1
+            }
+          }
+        },
+        {
+          "name": "试选期间无页面错误",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "大规模建议确认面板整趟可行",
+          "pass": true,
+          "detail": {
+            "ok": "true",
+            "stops": [
+              {
+                "id": "opening",
+                "locked": "true",
+                "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到48/130 人，上限内"
+              },
+              {
+                "id": "window-demo-01",
+                "locked": "false",
+                "text": "09:30–10:06 同窗刺绣演示候选 01 · 合成演示位 0148/80 人，上限内"
+              },
+              {
+                "id": "hands",
+                "locked": "true",
+                "text": "10:50–12:15 抽纱刺绣现场实操 · 竞赛大厅必到48/130 人，上限内"
+              }
+            ],
+            "note": "按当前赛程版本 1 与当前团体条件核对。"
+          }
+        },
+        {
+          "name": "接受后顺序含 window-demo-01 且两个锁定项保留",
+          "pass": true,
+          "detail": [
+            {
+              "id": "opening",
+              "locked": "true",
+              "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到"
+            },
+            {
+              "id": "window-demo-01",
+              "locked": "false",
+              "text": "09:30–10:06 同窗刺绣演示候选 01 · 合成演示位 01"
+            },
+            {
+              "id": "hands",
+              "locked": "true",
+              "text": "10:50–12:15 抽纱刺绣现场实操 · 竞赛大厅必到"
+            }
+          ]
+        },
+        {
+          "name": "接受建议不触发完整赛程下载",
+          "pass": true,
+          "detail": {
+            "total": 6,
+            "programGets": 1,
+            "byPath": {
+              "GET /": 1,
+              "GET /api/live": 1,
+              "GET /api/program": 1,
+              "GET /chunks/dashboard-ef86d951.js": 1,
+              "GET /chunks/planner-3eb93b30.js": 1,
+              "GET /festival.css": 1
+            }
+          }
+        }
+      ],
+      "cpu": 4,
+      "firstGenerateWaitMs": 134,
+      "advice": {
+        "ready": "true",
+        "stale": "false",
+        "version": "1",
+        "candidateCount": 47,
+        "proposalCount": 44,
+        "lockList": [
+          "opening",
+          "hands"
+        ],
+        "comboKeys": [
+          "window-demo-01",
+          "window-demo-02",
+          "window-demo-03",
+          "window-demo-04",
+          "window-demo-05",
+          "window-demo-06",
+          "window-demo-07",
+          "window-demo-08",
+          "window-demo-09",
+          "window-demo-10",
+          "window-demo-11",
+          "window-demo-12",
+          "window-demo-13",
+          "window-demo-14",
+          "window-demo-15",
+          "window-demo-16",
+          "window-demo-17",
+          "window-demo-18",
+          "window-demo-19",
+          "window-demo-20",
+          "window-demo-21",
+          "window-demo-22",
+          "window-demo-23",
+          "window-demo-24",
+          "window-demo-25",
+          "window-demo-26",
+          "window-demo-27",
+          "window-demo-28",
+          "window-demo-29",
+          "window-demo-30",
+          "window-demo-31",
+          "window-demo-32",
+          "window-demo-33",
+          "window-demo-34",
+          "window-demo-35",
+          "window-demo-36",
+          "window-demo-37",
+          "window-demo-38",
+          "window-demo-39",
+          "window-demo-40",
+          "theory",
+          "closing+dialogue",
+          "closing",
+          "dialogue"
+        ],
+        "morningKeys": [
+          "window-demo-01",
+          "window-demo-02",
+          "window-demo-03",
+          "window-demo-04",
+          "window-demo-05",
+          "window-demo-06",
+          "window-demo-07",
+          "window-demo-08",
+          "window-demo-09",
+          "window-demo-10",
+          "window-demo-11",
+          "window-demo-12",
+          "window-demo-13",
+          "window-demo-14",
+          "window-demo-15",
+          "window-demo-16",
+          "window-demo-17",
+          "window-demo-18",
+          "window-demo-19",
+          "window-demo-20",
+          "window-demo-21",
+          "window-demo-22",
+          "window-demo-23",
+          "window-demo-24",
+          "window-demo-25",
+          "window-demo-26",
+          "window-demo-27",
+          "window-demo-28",
+          "window-demo-29",
+          "window-demo-30",
+          "window-demo-31",
+          "window-demo-32",
+          "window-demo-33",
+          "window-demo-34",
+          "window-demo-35",
+          "window-demo-36",
+          "window-demo-37",
+          "window-demo-38",
+          "window-demo-39",
+          "window-demo-40",
+          "theory"
+        ],
+        "reasons": {
+          "window-demo-01": [],
+          "window-demo-02": [],
+          "window-demo-03": [],
+          "window-demo-04": [],
+          "window-demo-05": [],
+          "window-demo-06": [],
+          "window-demo-07": [],
+          "window-demo-08": [],
+          "window-demo-09": [],
+          "window-demo-10": [],
+          "window-demo-11": [],
+          "window-demo-12": [],
+          "window-demo-13": [],
+          "window-demo-14": [],
+          "window-demo-15": [],
+          "window-demo-16": [],
+          "window-demo-17": [],
+          "window-demo-18": [],
+          "window-demo-19": [],
+          "window-demo-20": [],
+          "window-demo-21": [],
+          "window-demo-22": [],
+          "window-demo-23": [],
+          "window-demo-24": [],
+          "window-demo-25": [],
+          "window-demo-26": [],
+          "window-demo-27": [],
+          "window-demo-28": [],
+          "window-demo-29": [],
+          "window-demo-30": [],
+          "window-demo-31": [],
+          "window-demo-32": [],
+          "window-demo-33": [],
+          "window-demo-34": [],
+          "window-demo-35": [],
+          "window-demo-36": [],
+          "window-demo-37": [],
+          "window-demo-38": [],
+          "window-demo-39": [],
+          "window-demo-40": [],
+          "curator": [
+            {
+              "code": "capacity",
+              "text": "团体 48 人超过接待上限 45 人"
+            }
+          ],
+          "theory": [],
+          "tools": [
+            {
+              "code": "overlap",
+              "text": "与锁定场次时间重叠（10:30–11:06 / 10:50–12:15）"
+            }
+          ],
+          "patterns": [
+            {
+              "code": "overlap",
+              "text": "与锁定场次时间重叠（10:50–12:15 / 11:25–12:10）"
+            }
+          ],
+          "workshop": [
+            {
+              "code": "stairs",
+              "text": "所在场馆有台阶，不满足仅走无台阶路线"
+            },
+            {
+              "code": "capacity",
+              "text": "团体 48 人超过接待上限 30 人"
+            }
+          ],
+          "closing": [],
+          "dialogue": []
+        },
+        "candidateCountDom": 47,
+        "comboCardCount": 44
+      },
+      "metricsFirst": {
+        "longTaskCount": 1,
+        "blockingMs": 48,
+        "maxLongTaskMs": 98,
+        "engineMarkMs": 23.9,
+        "renderMarkMs": 28.7,
+        "longWork": [
+          {
+            "start": 462.9,
+            "duration": 98
+          }
+        ]
+      },
+      "trialWait40": 125,
+      "trialWait60": 110,
+      "trialWaitNoStep": 112,
+      "trialWaitBack": 127,
+      "adviceAfterTrials": {
+        "proposalCount": 44,
+        "stale": "false"
+      },
+      "metrics": {
+        "longTaskCount": 6,
+        "blockingMs": 100,
+        "maxLongTaskMs": 98,
+        "engineMarkMs": 12.9,
+        "renderMarkMs": 15.2,
+        "longWork": [
+          {
+            "start": 462.9,
+            "duration": 98
+          },
+          {
+            "start": 681.8,
+            "duration": 64
+          },
+          {
+            "start": 863.3,
+            "duration": 51
+          },
+          {
+            "start": 1011.4,
+            "duration": 68
+          },
+          {
+            "start": 1170.5,
+            "duration": 60
+          },
+          {
+            "start": 1282.6,
+            "duration": 59
+          }
+        ]
+      },
+      "requests": {
+        "total": 6,
+        "programGets": 1,
+        "byPath": {
+          "GET /": 1,
+          "GET /api/live": 1,
+          "GET /api/program": 1,
+          "GET /chunks/dashboard-ef86d951.js": 1,
+          "GET /chunks/planner-3eb93b30.js": 1,
+          "GET /festival.css": 1
+        }
+      },
+      "accepted": {
+        "confirm": {
+          "ok": "true",
+          "stops": [
+            {
+              "id": "opening",
+              "locked": "true",
+              "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到48/130 人，上限内"
+            },
+            {
+              "id": "window-demo-01",
+              "locked": "false",
+              "text": "09:30–10:06 同窗刺绣演示候选 01 · 合成演示位 0148/80 人，上限内"
+            },
+            {
+              "id": "hands",
+              "locked": "true",
+              "text": "10:50–12:15 抽纱刺绣现场实操 · 竞赛大厅必到48/130 人，上限内"
+            }
+          ],
+          "note": "按当前赛程版本 1 与当前团体条件核对。"
+        },
+        "stops": [
+          {
+            "id": "opening",
+            "locked": "true",
+            "text": "08:30–09:10 开场与规则介绍 · 竞赛大厅必到"
+          },
+          {
+            "id": "window-demo-01",
+            "locked": "false",
+            "text": "09:30–10:06 同窗刺绣演示候选 01 · 合成演示位 01"
+          },
+          {
+            "id": "hands",
+            "locked": "true",
+            "text": "10:50–12:15 抽纱刺绣现场实操 · 竞赛大厅必到"
+          }
+        ]
+      },
+      "requestsAfterAccept": {
+        "total": 6,
+        "programGets": 1,
+        "byPath": {
+          "GET /": 1,
+          "GET /api/live": 1,
+          "GET /api/program": 1,
+          "GET /chunks/dashboard-ef86d951.js": 1,
+          "GET /chunks/planner-3eb93b30.js": 1,
+          "GET /festival.css": 1
+        }
+      },
+      "guestErrors": []
+    }
+  ]
+}

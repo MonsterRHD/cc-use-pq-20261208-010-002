@@ -21,4 +21,42 @@ article h2{font-size:1.15rem;margin:.4em 0}
 #tool{background:#fff;padding:1rem}
 #itinerary li{margin:.4rem 0}
 #itinerary [data-issue]{padding:.35rem;background:#f3e2e4}
-@media(max-width:520px){header{align-items:start;flex-direction:column}main{width:95%}form label{flex:1 0 40%}}
+#group-conditions{display:flex;align-items:end;flex-wrap:wrap;gap:.7rem;padding:.7rem;background:#faf5f0;border:1px solid #e4d4d7;border-radius:.4rem;margin:.6rem 0}
+#group-conditions label{min-width:8rem}
+#group-conditions .condition-note{flex-basis:100%;margin:0;color:#7a5563;font-size:.85rem}
+#group-size{width:7rem}
+#locked-list{background:#fbf7f4;border:1px solid #e4d4d7;border-radius:.4rem;padding:.6rem .8rem;margin:.6rem 0}
+#locked-list h3,#recommendations h3,#recommendations h4{margin:.5rem 0}
+.locked-items{list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.4rem}
+.locked-items li{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.35rem .5rem;background:#fff;border:1px solid #e4d4d7;border-radius:.35rem}
+.lock-badge,.tag{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.8rem;white-space:nowrap}
+.lock-badge{background:#6c3250;color:#fff}
+.tag.ok{background:#dcefe0;color:#1f6b3a}
+.tag.bad{background:#f3e2e4;color:#843956}
+.unlock-button{padding:.2rem .5rem;font-size:.85rem}
+.lock-button{background:#f3e2e4;color:#6c3250}
+.lock-button[aria-pressed=true]{background:#6c3250;color:#fff}
+#recommendations{border-top:1px dashed #d3bcc4;margin-top:.8rem;padding-top:.4rem}
+.gap-block{border:1px solid #e4d4d7;border-radius:.4rem;padding:.6rem .8rem;margin:.6rem 0;background:#fdfbf9}
+.gap-block h4{margin:.2rem 0 .5rem;color:#612845}
+.combo-card,.candidate-card{border:1px solid #e4d4d7;border-radius:.4rem;padding:.55rem .7rem;margin:.45rem 0;background:#fff}
+.combo-card h5{margin:.1rem 0 .35rem;color:#612845}
+.combo-timeline{margin:.2rem 0;font-weight:600}
+.leg-line,.cap-line,.reason{margin:.2rem 0;font-size:.88rem;color:#5c414d}
+.accept-combo{margin-top:.35rem;background:#6c3250;color:#fff}
+.candidate-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.5rem}
+.candidate-card p{margin:.25rem 0}
+.stale-banner{background:#fdf0d9;border:1px solid #e3c48a;border-radius:.4rem;padding:.6rem .8rem;margin:.5rem 0}
+.stale-banner p{margin:.2rem 0 .5rem}
+.conflict-box{background:#f7e6e8;border:1px solid #d9aeb8;border-radius:.4rem;padding:.6rem .8rem;margin:.5rem 0}
+.conflict-box ul,.issue-list{list-style:none;padding:0;margin:.4rem 0}
+.issue-list li,[data-issue]{margin:.35rem 0;padding:.35rem .5rem;background:#f3e2e4;border-radius:.35rem}
+.issue-detail{margin:.2rem 0;color:#7a5563;font-size:.88rem}
+#accept-confirm{border:2px solid #6c3250;border-radius:.5rem;padding:.8rem 1rem;margin:.8rem 0;background:#fff}
+#accept-confirm[data-ok=false]{border-color:#a33}
+.confirm-stops{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.3rem}
+.confirm-stops li{padding:.3rem .5rem;background:#faf5f0;border-radius:.35rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+#confirm-accept{background:#2f6b43;color:#fff}
+#recommend-status{color:#1f6b3a;font-weight:600;min-height:1.2em}
+.hint{color:#7a5563}
+@media(max-width:520px){header{align-items:start;flex-direction:column}main{width:95%}form label{flex:1 0 40%}#group-conditions label{flex:1 0 42%}}
